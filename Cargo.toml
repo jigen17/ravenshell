@@ -1,0 +1,48 @@
+[package]
+name = "ravenshell"
+version = "0.1.0"
+edition = "2024"
+
+
+[dependencies]
+gpui = { version = "0.3.0", optional = true }
+gpui_platform = { version = "0.3.0", optional = true }
+gpui-kit = { version = "1.1.0", optional = true, default-features = false, features = [
+    "gpui-pre",
+    "component",
+    "assets",
+    "x11",
+] }
+polymorpher = "0.1.4"
+reqwest = { version = "0.13.5", features = ["json", "query"], optional = true }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2"
+dirs = "7.0.0"
+rand = "0.10.5"
+bytes = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+toml = "1.2.3+spec-1.1.0"
+tiny-skia = "0.12"
+fontdue = "0.9"
+futures = "0.3"
+smol = "2"
+iced = { version = "0.13", features = ["smol"] }
+chrono = "0.4.46"
+notify = "9"
+notify-debouncer-mini = "0.8"
+
+# Real wallpaper backend: wlr-layer-shell surface on the background layer.
+[target.'cfg(target_os = "linux")'.dependencies]
+wayland-client = { version = "0.31", features = ["system", "dlopen"] }
+wayland-protocols = { version = "0.32", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+smithay-client-toolkit = { version = "0.21.1", default-features = false, features = ["xkbcommon"] }
+libc = "0.2"
+
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
